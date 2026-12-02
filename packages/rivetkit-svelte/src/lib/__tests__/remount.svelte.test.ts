@@ -1,4 +1,3 @@
-import "./runes-shim.js";
 import { afterEach, expect, test, vi } from "vitest";
 import { createRivetKitWithClient } from "../rivetkit.svelte.js";
 
@@ -7,6 +6,7 @@ function harness() {
   function connection() {
     const listeners = new Set<(value: number) => void>();
     return {
+      connStatus: "connected" as const,
       onStatusChange(callback: (status: "connected") => void) {
         callback("connected");
         return () => {};
